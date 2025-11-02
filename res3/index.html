@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Véhicule Connecté - Système de Prédiction</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🚗 Système de Véhicule Connecté - Prédiction des Risques</h1>
+
+    <!-- 🚨 Section Alertes LEDs -->
+    <div class="alert-section">
+      <h2>Niveau d'Alerte</h2>
+      <div class="leds">
+        <div class="led red" id="led-red"></div>
+        <div class="led orange" id="led-orange"></div>
+        <div class="led blue" id="led-blue"></div>
+      </div>
+      <div id="risk-explanation" style="margin-top: 15px; font-size: 0.9em; color: #666;"></div>
+    </div>
+
+    <!-- 📊 Section Prédiction ML -->
+    <div class="card full-width">
+      <h3>🤖 Prédiction Intelligente des Risques</h3>
+      <div class="ml-section">
+        <div class="ml-status">
+          <div id="ml-prediction">
+            <strong>Niveau de risque prédit:</strong> 
+            <span id="predicted-risk">--</span>
+            <span id="confidence"> (--% de confiance)</span>
+          </div>
+          <div id="ml-model-status">
+            <strong>Modèle ML:</strong> <span id="model-status">Chargement...</span>
+          </div>
+        </div>
+        <div class="risk-factors">
+          <h4>Facteurs de Risque Analysés:</h4>
+          <div id="risk-factors-list">
+            <div>🌡️ Température: <span id="factor-temp">--</span></div>
+            <div>💧 Humidité: <span id="factor-hum">--</span></div>
+            <div>📍 Zone GPS: <span id="factor-zone">--</span></div>
+            <div>📈 Historique: <span id="factor-history">--</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🌡️ Données Temps Réel -->
+    <div class="data-section">
+      <div class="card">
+        <h3>🌡️ Température</h3>
+        <div class="gauge" id="temp-gauge">-- °C</div>
+      </div>
+      <div class="card">
+        <h3>💧 Humidité</h3>
+        <div class="gauge" id="hum-gauge">-- %</div>
+      </div>
+      <div class="card">
+        <h3>📍 Position</h3>
+        <div id="gps-data">Lat: --, Lng: --</div>
+      </div>
+      <div class="card">
+        <h3>📈 Statistiques</h3>
+        <div id="stats-data">
+          <div>Moyenne Temp: <span id="avg-temp">--°C</span></div>
+          <div>Moyenne Hum: <span id="avg-hum">--%</span></div>
+          <div>Incidents: <span id="incident-count">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🗺️ Carte avec Zones de Risque -->
+    <div class="card full-width">
+      <h3>🗺️ Position du Véhicule & Zones à Risque</h3>
+      <div id="map"></div>
+    </div>
+
+    <!-- 📊 Historique et Prédictions -->
+    <div class="card full-width">
+      <h3>📊 Historique des Données & Prédictions</h3>
+      <div class="history-controls">
+        <button id="btn-train-model">🔁 Entraîner le Modèle</button>
+        <button id="btn-simulate-risk">🎯 Simuler Zone Risquée</button>
+        <span id="training-status"></span>
+      </div>
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>Heure</th>
+            <th>Température</th>
+            <th>Humidité</th>
+            <th>Position</th>
+            <th>Risque Prédit</th>
+            <th>Réel</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+
+    <!-- 📈 Graphiques des Prédictions -->
+    <div class="card full-width">
+      <h3>📈 Évolution des Prédictions de Risque</h3>
+      <canvas id="risk-chart"></canvas>
+    </div>
+  </div>
+
+  <!-- JS principal -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
